@@ -10,7 +10,6 @@
             padding: 0;
             box-sizing: border-box;
         }
-
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
@@ -33,55 +32,57 @@
 
         .subtitle {
             text-align: center;
-            color: #ff8fab;
+            color: #666;
             font-size: 1.2em;
             margin-bottom: 40px;
         }
 
+        .category-title {
+            color: #ff8fab;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
         .sticker-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
             gap: 30px;
-            padding: 20px;
+            margin-bottom: 50px;
         }
 
         .sticker-card {
             background: white;
             border-radius: 20px;
-            padding: 30px;
+            padding: 25px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: all 0.3s ease;
             cursor: pointer;
             position: relative;
             overflow: hidden;
         }
 
         .sticker-card:hover {
-            transform: translateY(-10px) rotate(2deg);
+            transform: translateY(-10px);
             box-shadow: 0 15px 40px rgba(255,107,157,0.3);
         }
 
         .sticker-card::before {
             content: '';
             position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
-            transform: rotate(45deg);
-            transition: 0.5s;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b9d, #ffa8c5, #c3aed6);
         }
 
-        .sticker-card:hover::before {
-            left: 100%;
-        }
-
-        .sticker {
-            font-size: 6em;
-            text-align: center;
+        .sticker-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
             margin-bottom: 15px;
-            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
             animation: float 3s ease-in-out infinite;
         }
 
@@ -90,18 +91,14 @@
             50% { transform: translateY(-10px); }
         }
 
-        .sticker-card:nth-child(1) .sticker { animation-delay: 0s; }
-        .sticker-card:nth-child(2) .sticker { animation-delay: 0.2s; }
-        .sticker-card:nth-child(3) .sticker { animation-delay: 0.4s; }
-        .sticker-card:nth-child(4) .sticker { animation-delay: 0.6s; }
-        .sticker-card:nth-child(5) .sticker { animation-delay: 0.8s; }
-        .sticker-card:nth-child(6) .sticker { animation-delay: 1s; }
-        .sticker-card:nth-child(7) .sticker { animation-delay: 1.2s; }
-        .sticker-card:nth-child(8) .sticker { animation-delay: 1.4s; }
-        .sticker-card:nth-child(9) .sticker { animation-delay: 1.6s; }
-        .sticker-card:nth-child(10) .sticker { animation-delay: 1.8s; }
-        .sticker-card:nth-child(11) .sticker { animation-delay: 2s; }
-        .sticker-card:nth-child(12) .sticker { animation-delay: 2.2s; }
+        .sticker-card:nth-child(1) .sticker-img { animation-delay: 0s; }
+        .sticker-card:nth-child(2) .sticker-img { animation-delay: 0.2s; }
+        .sticker-card:nth-child(3) .sticker-img { animation-delay: 0.4s; }
+        .sticker-card:nth-child(4) .sticker-img { animation-delay: 0.6s; }
+        .sticker-card:nth-child(5) .sticker-img { animation-delay: 0.8s; }
+        .sticker-card:nth-child(6) .sticker-img { animation-delay: 1s; }
+        .sticker-card:nth-child(7) .sticker-img { animation-delay: 1.2s; }
+        .sticker-card:nth-child(8) .sticker-img { animation-delay: 1.4s; }
 
         .sticker-name {
             text-align: center;
@@ -121,7 +118,7 @@
             background: linear-gradient(135deg, #ff6b9d 0%, #ffa8c5 100%);
             color: white;
             border: none;
-            padding: 8px 20px;
+            padding: 10px 20px;
             border-radius: 20px;
             margin-top: 15px;
             cursor: pointer;
@@ -135,41 +132,6 @@
             box-shadow: 0 5px 15px rgba(255,107,157,0.4);
         }
 
-        .sparkles {
-            position: fixed;
-            pointer-events: none;
-            z-index: 1000;
-        }
-
-        @keyframes sparkle {
-            0%, 100% { opacity: 0; transform: scale(0); }
-            50% { opacity: 1; transform: scale(1); }
-        }
-
-        .category-section {
-            margin-bottom: 50px;
-        }
-
-        .category-title {
-            color: #ff6b9d;
-            font-size: 2em;
-            margin-bottom: 20px;
-            text-align: center;
-            position: relative;
-            padding-bottom: 15px;
-        }
-
-        .category-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, #ff6b9d, transparent);
-        }
-
         .modal {
             display: none;
             position: fixed;
@@ -177,8 +139,8 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.7);
-            z-index: 2000;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
             justify-content: center;
             align-items: center;
         }
@@ -188,17 +150,15 @@
             padding: 40px;
             border-radius: 30px;
             text-align: center;
+            max-width: 600px;
+        }
+
+        .modal-img {
+            width: 100%;
             max-width: 400px;
-            animation: modalPop 0.3s ease;
-        }
-
-        @keyframes modalPop {
-            0% { transform: scale(0.5); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-
-        .modal-sticker {
-            font-size: 10em;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
             margin: 20px 0;
         }
 
@@ -212,232 +172,247 @@
             font-weight: bold;
             margin-top: 20px;
         }
+
+        .sparkles {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+            font-size: 20px;
+            animation: sparkle 1s ease-out forwards;
+        }
+
+        @keyframes sparkle {
+            0% { opacity: 1; transform: scale(0) rotate(0deg); }
+            100% { opacity: 0; transform: scale(2) rotate(180deg); }
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <h1>🍼 Stiker Bayi Lucu & Aesthetic 🍼</h1>
-        <p class="subtitle">Koleksi stiker bayi yang menggemaskan untuk berbagai keperluan!</p>
+        <p class="subtitle">Koleksi stiker bayi yang menggemaskan dengan gambar nyata!</p>
 
         <div class="category-section">
             <h2 class="category-title">✨ Ekspresi Bayi ✨</h2>
-            <div class="sticker-grid">
-                <div class="sticker-card" onclick="showModal('👶', 'Bayi Lucu')">
-                    <div class="sticker">👶</div>
-                    <div class="sticker-name">Bayi Lucu</div>
-                    <div class="sticker-desc">Bayi menggemaskan</div>
-                    <button class="download-btn" onclick="event.stopPropagation(); downloadSticker('👶', 'bayi-lucu')">Download</button>
-                </div>
-
-                <div class="sticker-card" onclick="showModal('👼', 'Bayi Malaikat')">
-                    <div class="sticker">👼</div>
-                    <div class="sticker-name">Bayi Malaikat</div>
-                    <div class="sticker-desc">Bayi seperti malaikat</div>
-                    <button class="download-btn" onclick="event.stopPropagation(); downloadSticker('👼', 'bayi-malaikat')">Download</button>
-                </div>
-
-                <div class="sticker-card" onclick="showModal('😊', 'Bayi Senyum')">
-                    <div class="sticker">😊</div>
-                    <div class="sticker-name">Bayi Senyum</div>
-                    <div class="sticker-desc">Senyum manis bayi</div>
-                    <button class="download-btn" onclick="event.stopPropagation(); downloadSticker('😊', 'bayi-senyum')">Download</button>
-                </div>
-
-                <div class="sticker-card" onclick="showModal('😴', 'Bayi Tidur')">
-                    <div class="sticker">😴</div>
-                    <div class="sticker-name">Bayi Tidur</div>
-                    <div class="sticker-desc">Bayi sedang tidur</div>
-                    <button class="download-btn" onclick="event.stopPropagation(); downloadSticker('😴', 'bayi-tidur')">Download</button>
-                </div>
-            </div>
+            <div class="sticker-grid" id="bayi-grid"></div>
         </div>
 
         <div class="category-section">
             <h2 class="category-title">🎀 Perlengkapan Bayi 🎀</h2>
-            <div class="sticker-grid">
-                <div class="sticker-card" onclick="showModal('🍼', 'Botol Susu')">
-                    <div class="sticker">🍼</div>
-                    <div class="sticker-name">Botol Susu</div>
-                    <div class="sticker-desc">Botol susu bayi</div>
-                    <button class="download-btn" onclick="event.stopPropagation(); downloadSticker('🍼', 'botol-susu')">Download</button>
-                </div>
+            <div class="sticker-grid" id="perlengkapan-grid"></div>
+        </div>
 
-                <div class="sticker-card" onclick="showModal('🍭', 'Empeng')">
-                    <div class="sticker">🍭</div>
-                    <div class="sticker-name">Empeng</div>
-                    <div class="sticker-desc">Empeng bayi</div>
-                    <button class="download-btn" onclick="event.stopPropagation(); downloadSticker('🍭', 'empeng')">Download</button>
-                </div>
-
-                <div class="sticker-card" onclick="showModal('🎀', 'Pita Lucu')">
-                    <div class="sticker">🎀</div>
-                    <div class="sticker-name">Pita Lucu</div>
-                    <div class="sticker-desc">Pita untuk bayi</div>
-                    <button class="download-btn" onclick="event.stopPropagation(); downloadSticker('🎀', 'pita-lucu')">Download</button>
-                </div>
-
-                <div class="sticker-card" onclick="showModal('🧸', 'Boneka Teddy')">
-                    <div class="sticker">🧸</div>
-                    <div class="sticker-name">Boneka Teddy</div>
-                    <div class="sticker-desc">Mainan bayi</div>
-                    <button class="download-btn" onclick="event.stopPropagation(); downloadSticker('🧸', 'boneka-teddy')">Download</button>
-                </div>
-            </div>
+        <div class="category-section">
+            <h2 class="category-title">🧸 Mainan & Boneka 🧸</h2>
+            <div class="sticker-grid" id="mainan-grid"></div>
         </div>
 
         <div class="category-section">
             <h2 class="category-title">💕 Tema Pastel & Cute 💕</h2>
-            <div class="sticker-grid">
-                <div class="sticker-card" onclick="showModal('🌸', 'Bunga Sakura')">
-                    <div class="sticker">🌸</div>
-                    <div class="sticker-name">Bunga Sakura</div>
-                    <div class="sticker-desc">Bunga aesthetic</div>
-                    <button class="download-btn" onclick="event.stopPropagation(); downloadSticker('🌸', 'bunga-sakura')">Download</button>
-                </div>
-
-                <div class="sticker-card" onclick="showModal('🎈', 'Balon Pink')">
-                    <div class="sticker">🎈</div>
-                    <div class="sticker-name">Balon Pink</div>
-                    <div class="sticker-desc">Balon pesta bayi</div>
-                    <button class="download-btn" onclick="event.stopPropagation(); downloadSticker('🎈', 'balon-pink')">Download</button>
-                </div>
-
-                <div class="sticker-card" onclick="showModal('⭐', 'Bintang Lucu')">
-                    <div class="sticker">⭐</div>
-                    <div class="sticker-name">Bintang Lucu</div>
-                    <div class="sticker-desc">Bintang aesthetic</div>
-                    <button class="download-btn" onclick="event.stopPropagation(); downloadSticker('⭐', 'bintang-lucu')">Download</button>
-                </div>
-
-                <div class="sticker-card" onclick="showModal('💖', 'Love Baby')">
-                    <div class="sticker">💖</div>
-                    <div class="sticker-name">Love Baby</div>
-                    <div class="sticker-desc">Cinta untuk bayi</div>
-                    <button class="download-btn" onclick="event.stopPropagation(); downloadSticker('💖', 'love-baby')">Download</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="category-section">
-            <h2 class="category-title">🐰 Hewan Lucu 🐰</h2>
-            <div class="sticker-grid">
-                <div class="sticker-card" onclick="showModal('🐰', 'Kelinci')">
-                    <div class="sticker">🐰</div>
-                    <div class="sticker-name">Kelinci</div>
-                    <div class="sticker-desc">Kelinci menggemaskan</div>
-                    <button class="download-btn" onclick="event.stopPropagation(); downloadSticker('🐰', 'kelinci')">Download</button>
-                </div>
-
-                <div class="sticker-card" onclick="showModal('🐻', 'Beruang')">
-                    <div class="sticker">🐻</div>
-                    <div class="sticker-name">Beruang</div>
-                    <div class="sticker-desc">Beruang lucu</div>
-                    <button class="download-btn" onclick="event.stopPropagation(); downloadSticker('🐻', 'beruang')">Download</button>
-                </div>
-
-                <div class="sticker-card" onclick="showModal('🦄', 'Unicorn')">
-                    <div class="sticker">🦄</div>
-                    <div class="sticker-name">Unicorn</div>
-                    <div class="sticker-desc">Unicorn magical</div>
-                    <button class="download-btn" onclick="event.stopPropagation(); downloadSticker('🦄', 'unicorn')">Download</button>
-                </div>
-
-                <div class="sticker-card" onclick="showModal('🐥', 'Bebek')">
-                    <div class="sticker">🐥</div>
-                    <div class="sticker-name">Bebek</div>
-                    <div class="sticker-desc">Bebek kecil</div>
-                    <button class="download-btn" onclick="event.stopPropagation(); downloadSticker('🐥', 'bebek')">Download</button>
-                </div>
-            </div>
+            <div class="sticker-grid" id="pastel-grid"></div>
         </div>
     </div>
 
-    <div id="modal" class="modal" onclick="closeModal()">
-        <div class="modal-content" onclick="event.stopPropagation()">
-            <h2 style="color: #ff6b9d;">Stiker Dipilih!</h2>
-            <div id="modalSticker" class="modal-sticker"></div>
-            <div id="modalName" style="font-size: 1.5em; color: #ff6b9d; font-weight: bold;"></div>
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h2 id="modal-title"></h2>
+            <img id="modal-img" class="modal-img" src="" alt="">
             <button class="close-modal" onclick="closeModal()">Tutup</button>
         </div>
     </div>
 
     <script>
-        function createSparkle(x, y) {
-            const sparkle = document.createElement('div');
-            sparkle.className = 'sparkles';
-            sparkle.style.left = x + 'px';
-            sparkle.style.top = y + 'px';
-            sparkle.innerHTML = '✨';
-            sparkle.style.animation = 'sparkle 1s ease-out';
-            document.body.appendChild(sparkle);
+        const stickers = [
+            // Ekspresi Bayi
+            { 
+                img: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=400&h=400&fit=crop&q=80', 
+                name: 'Bayi Lucu', 
+                category: 'bayi', 
+                desc: 'Bayi menggemaskan'
+            },
+            { 
+                img: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=400&h=400&fit=crop&q=80', 
+                name: 'Bayi Tersenyum', 
+                category: 'bayi', 
+                desc: 'Senyum manis bayi'
+            },
+            { 
+                img: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?w=400&h=400&fit=crop&q=80', 
+                name: 'Bayi Tidur', 
+                category: 'bayi', 
+                desc: 'Bayi sedang tidur'
+            },
+            { 
+                img: 'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=400&h=400&fit=crop&q=80', 
+                name: 'Bayi Imut', 
+                category: 'bayi', 
+                desc: 'Bayi yang imut'
+            },
             
-            setTimeout(() => {
-                sparkle.remove();
-            }, 1000);
+            // Perlengkapan Bayi
+            { 
+                img: 'https://images.unsplash.com/photo-1515488764276-beab7607c1e6?w=400&h=400&fit=crop&q=80', 
+                name: 'Sepatu Bayi', 
+                category: 'perlengkapan', 
+                desc: 'Sepatu bayi lucu'
+            },
+            { 
+                img: 'https://images.unsplash.com/photo-1596870230751-ebdfce98ec42?w=400&h=400&fit=crop&q=80', 
+                name: 'Baju Bayi', 
+                category: 'perlengkapan', 
+                desc: 'Baju bayi pastel'
+            },
+            { 
+                img: 'https://images.unsplash.com/photo-1612817288484-6f916006741a?w=400&h=400&fit=crop&q=80', 
+                name: 'Topi Bayi', 
+                category: 'perlengkapan', 
+                desc: 'Topi bayi lucu'
+            },
+            { 
+                img: 'https://images.unsplash.com/photo-1586015555751-63bb77f4322a?w=400&h=400&fit=crop&q=80', 
+                name: 'Kaos Kaki', 
+                category: 'perlengkapan', 
+                desc: 'Kaos kaki bayi'
+            },
+            
+            // Mainan & Boneka
+            { 
+                img: 'https://images.unsplash.com/photo-1530325553241-4f6e7690cf36?w=400&h=400&fit=crop&q=80', 
+                name: 'Boneka Teddy', 
+                category: 'mainan', 
+                desc: 'Boneka beruang'
+            },
+            { 
+                img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop&q=80', 
+                name: 'Mainan Kayu', 
+                category: 'mainan', 
+                desc: 'Mainan edukatif'
+            },
+            { 
+                img: 'https://images.unsplash.com/photo-1587735243615-c03f25aaff15?w=400&h=400&fit=crop&q=80', 
+                name: 'Rattle Baby', 
+                category: 'mainan', 
+                desc: 'Mainan rattle'
+            },
+            { 
+                img: 'https://images.unsplash.com/photo-1566454419290-27a5f89f72b7?w=400&h=400&fit=crop&q=80', 
+                name: 'Boneka Lucu', 
+                category: 'mainan', 
+                desc: 'Boneka menggemaskan'
+            },
+            
+            // Tema Pastel & Cute
+            { 
+                img: 'https://images.unsplash.com/photo-1490723286627-4b66e6b2882a?w=400&h=400&fit=crop&q=80', 
+                name: 'Balon Pastel', 
+                category: 'pastel', 
+                desc: 'Balon warna pastel'
+            },
+            { 
+                img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=400&h=400&fit=crop&q=80', 
+                name: 'Pita Pink', 
+                category: 'pastel', 
+                desc: 'Pita lucu pink'
+            },
+            { 
+                img: 'https://images.unsplash.com/photo-1522441815192-d9f04eb0615c?w=400&h=400&fit=crop&q=80', 
+                name: 'Bunga Pastel', 
+                category: 'pastel', 
+                desc: 'Bunga warna pastel'
+            },
+            { 
+                img: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?w=400&h=400&fit=crop&q=80', 
+                name: 'Dekorasi Baby', 
+                category: 'pastel', 
+                desc: 'Dekorasi bayi'
+            }
+        ];
+
+        function renderStickers() {
+            const bayiGrid = document.getElementById('bayi-grid');
+            const perlengkapanGrid = document.getElementById('perlengkapan-grid');
+            const mainanGrid = document.getElementById('mainan-grid');
+            const pastelGrid = document.getElementById('pastel-grid');
+
+            stickers.forEach((sticker, index) => {
+                const card = document.createElement('div');
+                card.className = 'sticker-card';
+                card.onclick = () => showModal(sticker.img, sticker.name);
+                
+                card.innerHTML = `
+                    <img src="${sticker.img}" alt="${sticker.name}" class="sticker-img" loading="lazy">
+                    <div class="sticker-name">${sticker.name}</div>
+                    <div class="sticker-desc">${sticker.desc}</div>
+                    <button class="download-btn" onclick="event.stopPropagation(); downloadSticker('${sticker.img}', '${sticker.name}')">
+                        Download Stiker
+                    </button>
+                `;
+
+                if (sticker.category === 'bayi') {
+                    bayiGrid.appendChild(card);
+                } else if (sticker.category === 'perlengkapan') {
+                    perlengkapanGrid.appendChild(card);
+                } else if (sticker.category === 'mainan') {
+                    mainanGrid.appendChild(card);
+                } else if (sticker.category === 'pastel') {
+                    pastelGrid.appendChild(card);
+                }
+            });
         }
 
-        document.addEventListener('mousemove', (e) => {
-            if (Math.random() > 0.95) {
-                createSparkle(e.clientX, e.clientY);
-            }
-        });
-
-        function showModal(emoji, name) {
+        function showModal(img, name) {
             const modal = document.getElementById('modal');
-            const modalSticker = document.getElementById('modalSticker');
-            const modalName = document.getElementById('modalName');
+            const modalImg = document.getElementById('modal-img');
+            const modalTitle = document.getElementById('modal-title');
             
-            modalSticker.textContent = emoji;
-            modalName.textContent = name;
+            modalImg.src = img;
+            modalTitle.textContent = name;
             modal.style.display = 'flex';
         }
 
         function closeModal() {
-            const modal = document.getElementById('modal');
-            modal.style.display = 'none';
+            document.getElementById('modal').style.display = 'none';
         }
 
-        function downloadSticker(emoji, filename) {
-            const canvas = document.createElement('canvas');
-            canvas.width = 512;
-            canvas.height = 512;
-            const ctx = canvas.getContext('2d');
-            
-            const gradient = ctx.createLinearGradient(0, 0, 512, 512);
-            gradient.addColorStop(0, '#ffecd2');
-            gradient.addColorStop(1, '#fcb69f');
-            ctx.fillStyle = gradient;
-            ctx.fillRect(0, 0, 512, 512);
-            
-            ctx.font = '300px Arial';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(emoji, 256, 256);
-            
-            canvas.toBlob((blob) => {
-                const url = URL.createObjectURL(blob);
+        async function downloadSticker(imgUrl, name) {
+            try {
+                const response = await fetch(imgUrl);
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = filename + '.png';
+                a.download = `${name.toLowerCase().replace(/\s+/g, '-')}.jpg`;
+                document.body.appendChild(a);
                 a.click();
-                URL.revokeObjectURL(url);
-            });
-            
-            createSparkle(event.clientX, event.clientY);
-            createSparkle(event.clientX + 20, event.clientY - 20);
-            createSparkle(event.clientX - 20, event.clientY + 20);
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+                
+                createSparkles(event);
+            } catch (error) {
+                alert('Gagal mendownload gambar. Silakan coba lagi!');
+            }
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            for (let i = 0; i < 20; i++) {
-                setTimeout(() => {
-                    createSparkle(
-                        Math.random() * window.innerWidth,
-                        Math.random() * window.innerHeight
-                    );
-                }, i * 100);
+        function createSparkles(e) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkles';
+            sparkle.textContent = '✨';
+            sparkle.style.left = e.clientX + 'px';
+            sparkle.style.top = e.clientY + 'px';
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 1000);
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
             }
         });
+
+        // Render stickers on page load
+        renderStickers();
     </script>
 </body>
 </html>
